@@ -1,0 +1,28 @@
+# Training configuration for the Titanic survival classifier.
+# Edit this file (or pass --config <path>) instead of using command-line flags:
+#   python train.py                       # uses this file
+#   python train.py --config config_raw.yaml
+
+seed: 42                 # seeds Python/NumPy/PyTorch and the train/val split
+val_size: 0.2            # validation fraction (stratified on Survived)
+feature_set: family      # "family": FamilySize+IsAlone ; "raw": SibSp+Parch
+
+model:
+  hidden_dims: [64, 32]  # MLP hidden-layer sizes
+  dropout: 0.3
+
+training:
+  lr: 0.001
+  weight_decay: 0.0001   # L2 regularisation
+  batch_size: 32
+  epochs: 200
+  patience: 20           # early-stopping patience (epochs without val improvement)
+
+output:
+  out_dir: models/family  # artifact directory (model.pt, preprocessor.joblib, ...)
+  save_history_plot: false
+  train_baseline: true    # also train + save a RandomForest baseline for comparison
+
+data:
+  data_dir: null         # null -> repo data/ folder
+  force_download: false   # true -> ignore the cached CSV and re-fetch

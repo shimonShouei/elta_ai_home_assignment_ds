@@ -1,0 +1,24 @@
+# Core runtime (train.py + ds_app.py)
+# torch 2.5+ from PyPI requires MSVC 14.30+ which conflicts with conda envs shipping MSVC 14.27.
+# Install the CPU wheel from PyTorch's index instead:
+#   pip install "torch==2.4.1+cpu" --index-url https://download.pytorch.org/whl/cpu
+torch>=2.0,<2.5
+numpy>=1.23
+pandas>=1.5
+scikit-learn>=1.2
+joblib>=1.2
+matplotlib>=3.6
+seaborn>=0.12
+streamlit>=1.30
+pyyaml>=6.0          # parse the YAML training config (config.yaml)
+shap>=0.43           # global feature-importance explainability in the app
+
+# EDA notebook (notebooks/eda.ipynb)
+nbformat>=5.7
+nbconvert>=7.0
+ipykernel>=6.0
+
+# Optional: fetch train.csv via the official Kaggle API.
+# Without it (or without credentials) the code falls back to a public mirror
+# of the identical file, so it is not required.
+kaggle>=1.5
