@@ -68,8 +68,8 @@ baseline is there to provide.
 ## Setup & installation
 
 ```bash
-git clone <your-repo-url>
-cd <your-repo>
+git clone https://github.com/shimonShouei/elta_ai_home_assignment_ds.git
+cd elta_ai_home_assignment_ds
 
 python -m venv .venv
 # Windows:  .venv\Scripts\activate
