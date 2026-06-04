@@ -8,7 +8,7 @@ venv/
 env/
 
 # Trained model artifacts (regenerate with `python train.py`)
-models/
+models/*
 !models/.gitkeep
 
 # Cached full dataset (regenerate via src.data.get_data; sample is tracked)
